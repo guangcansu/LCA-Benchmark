@@ -1,12 +1,12 @@
-# LLM-LCA-Benchmark Whitepaper
+# LCA-Benchmark Whitepaper
 
 ## Title
 
-**LLM-LCA-Benchmark: A Reusable Evaluation Layer for LLM-Assisted Life Cycle Assessment Workflows**
+**LCA-Benchmark: A Reusable Evaluation Layer for LLM-Assisted Life Cycle Assessment Workflows**
 
 ## Abstract
 
-Large language models (LLMs) are increasingly used to retrieve, structure, and recommend information for life cycle assessment (LCA). However, evaluation remains fragmented across isolated case studies, task definitions, and metrics. `LLM-LCA-Benchmark` is an open-source repository that provides a lightweight benchmark schema, example tasks, and reproducible scoring code for three practical task families: literature-to-LCI extraction, emission-factor recommendation, and background-dataset recommendation. The project aims to support more rigorous comparison of LLM-assisted LCA workflows by scoring not only accuracy, but also evidence grounding and explanation quality.
+Large language models (LLMs) are increasingly used to retrieve, structure, and recommend information for life cycle assessment (LCA). However, evaluation remains fragmented across isolated case studies, task definitions, and metrics. `LCA-Benchmark` is an open-source repository that provides a lightweight benchmark schema, example tasks, and reproducible scoring code for three practical task families: literature-to-LCI extraction, emission-factor recommendation, and background-dataset recommendation. The project aims to support more rigorous comparison of LLM-assisted LCA workflows by scoring not only accuracy, but also evidence grounding and explanation quality.
 
 ## Motivation
 
@@ -20,7 +20,7 @@ This repository addresses those gaps by defining a small, extensible benchmark t
 
 ## Project introduction
 
-`LLM-LCA-Benchmark` currently includes:
+`LCA-Benchmark` currently includes:
 
 - a task schema for extraction and recommendation
 - example gold labels and predictions

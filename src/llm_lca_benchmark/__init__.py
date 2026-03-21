@@ -1,4 +1,4 @@
-"""Public interface for LLM-LCA-Benchmark."""
+"""Public interface for LCA-Benchmark."""
 
 from .pipeline import evaluate_predictions
 

@@ -12,7 +12,7 @@ Yet these systems are still hard to compare because task definitions and metrics
 
 ## Why this repository
 
-`LLM-LCA-Benchmark` provides:
+`LCA-Benchmark` provides:
 
 - a reusable task schema
 - a lightweight evaluation toolkit

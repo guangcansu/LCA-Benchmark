@@ -7,7 +7,7 @@ from .pipeline import evaluate_predictions, render_summary, save_json
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="llm-lca-benchmark",
+        prog="lca-benchmark",
         description="Evaluate LLM predictions on LCA extraction and recommendation tasks.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)

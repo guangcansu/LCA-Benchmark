@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="LLM-LCA-Benchmark logo" width="124">
+  <img src="assets/logo.svg" alt="LCA-Benchmark logo" width="124">
 </p>
 
-# 🤖 LLM-LCA-Benchmark — Test Before You Trust
+# 🤖 LCA-Benchmark — Test Before You Trust
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -12,7 +12,7 @@
 
 LLMs can now extract inventory rows, recommend emission factors, and suggest background datasets. That is exciting. It is also risky if evaluation stays ad hoc.
 
-**LLM-LCA-Benchmark** gives you a common evaluation layer for LCA-focused language-model tasks, with scoring for accuracy, evidence grounding, recommendation quality, and explanation quality.
+**LCA-Benchmark** gives you a common evaluation layer for LCA-focused language-model tasks, with scoring for accuracy, evidence grounding, recommendation quality, and explanation quality.
 
 ---
 
@@ -32,7 +32,7 @@ LLMs can now extract inventory rows, recommend emission factors, and suggest bac
 ## 🚀 Quick Start
 
 ```bash
-cd /Users/alex/Documents/Codex/LLM-LCA-Benchmark
+cd /Users/alex/Documents/Codex/LCA-Benchmark
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
@@ -41,7 +41,7 @@ pip install -e .
 Run the example benchmark:
 
 ```bash
-llm-lca-benchmark evaluate \
+lca-benchmark evaluate \
   --gold examples/gold.jsonl \
   --predictions examples/predictions_example.jsonl \
   --output examples/evaluation_report.json
@@ -125,7 +125,7 @@ The current examples are intentionally small and synthetic so the framework is e
 ## ✅ Verification
 
 ```bash
-cd /Users/alex/Documents/Codex/LLM-LCA-Benchmark
+cd /Users/alex/Documents/Codex/LCA-Benchmark
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
