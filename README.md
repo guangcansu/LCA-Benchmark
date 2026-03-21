@@ -1,71 +1,35 @@
-# LLM-LCA-Benchmark
+<p align="center">
+  <img src="assets/logo.svg" alt="LLM-LCA-Benchmark logo" width="124">
+</p>
 
-`LLM-LCA-Benchmark` is a benchmark and evaluation toolkit for testing large language models on practical LCA tasks.
+# 🤖 LLM-LCA-Benchmark — Test Before You Trust
 
-The initial benchmark focuses on three task families:
+[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/status-research%20prototype-orange.svg)](paper/whitepaper.md)
 
-- literature-to-LCI extraction
-- emission-factor recommendation
-- background-dataset recommendation
+> **A reusable benchmark for checking whether LLMs are actually good at LCA work.**
 
-The repository is meant to answer a simple but important question:
+LLMs can now extract inventory rows, recommend emission factors, and suggest background datasets. That is exciting. It is also risky if evaluation stays ad hoc.
 
-**When an LLM helps with LCA, how do we know whether it is accurate, grounded, and worth trusting?**
+**LLM-LCA-Benchmark** gives you a common evaluation layer for LCA-focused language-model tasks, with scoring for accuracy, evidence grounding, recommendation quality, and explanation quality.
 
-## Paper
+---
 
-- Whitepaper: [paper/whitepaper.md](paper/whitepaper.md)
-- Bibliography: [paper/references.bib](paper/references.bib)
-- Citation metadata: [CITATION.cff](CITATION.cff)
+## ✨ Key Features
 
-## Why this repo should exist
+| Feature | What it does |
+|---------|--------------|
+| Extraction evaluation | Scores predicted LCI rows against gold labels with numeric tolerance |
+| Recommendation scoring | Evaluates top-1 and top-3 emission-factor or dataset recommendations |
+| Grounding checks | Measures evidence overlap and explanation keyword grounding |
+| Task grouping | Aggregates scores by extraction, EF recommendation, and dataset recommendation |
+| Machine-readable reports | Saves benchmark results as JSON |
+| Example datasets | Includes starter gold and prediction files for quick testing |
 
-Recent LCA and AI papers show that LLMs can help with literature retrieval, extraction, and recommendation. But evaluation is still fragmented:
+---
 
-- each paper tends to use different tasks
-- annotation formats vary
-- metrics are inconsistent
-- explanation quality is rarely benchmarked in a reusable way
-
-This repository provides a small but extensible benchmark layer to make comparisons more reproducible.
-
-## Features
-
-- task schema for extraction and recommendation tasks
-- exactness and tolerance-aware scoring
-- evidence and explanation grounding checks
-- aggregate metrics by task type
-- machine-readable evaluation reports
-- example gold/prediction files to bootstrap future datasets
-
-## Repository layout
-
-```text
-LLM-LCA-Benchmark/
-├── CITATION.cff
-├── docs/
-│   └── research_brief.md
-├── examples/
-│   ├── gold.jsonl
-│   └── predictions_example.jsonl
-├── paper/
-│   ├── references.bib
-│   └── whitepaper.md
-├── src/llm_lca_benchmark/
-│   ├── __init__.py
-│   ├── __main__.py
-│   ├── cli.py
-│   ├── dataset.py
-│   ├── pipeline.py
-│   └── scoring.py
-├── tests/
-│   └── test_scoring.py
-├── LICENSE
-├── pyproject.toml
-└── README.md
-```
-
-## Quick start
+## 🚀 Quick Start
 
 ```bash
 cd /Users/alex/Documents/Codex/LLM-LCA-Benchmark
@@ -83,34 +47,90 @@ llm-lca-benchmark evaluate \
   --output examples/evaluation_report.json
 ```
 
-## Metrics
+---
 
-The initial metrics include:
+## 🔬 Why It Matters
+
+The LCA + AI space is moving fast, but benchmarks are still scattered. Different papers use:
+
+- different task definitions
+- different datasets
+- different metrics
+- different prompt assumptions
+
+That makes it hard to answer a basic question:
+
+**Which model is actually more useful for LCA workflows?**
+
+This repository turns that question into something measurable.
+
+---
+
+## 📊 What It Scores
 
 - extraction precision / recall / F1
 - numeric tolerance-aware row matching
 - evidence grounding overlap
 - top-1 recommendation accuracy
 - top-3 recall
-- explanation-keyword grounding
+- explanation keyword grounding
 
-## Why this repo matters
+Example report:
 
-This repository complements:
+- [examples/evaluation_report.json](examples/evaluation_report.json)
 
-- `LCA-DataExtractor`, which can produce candidate extraction outputs
-- AI-based EF recommendation workflows
-- future LCA knowledge-graph and retrieval systems
+---
 
-It helps turn ad hoc demos into comparable evaluation.
+## 📄 Paper
 
-## Verification
+- Whitepaper: [paper/whitepaper.md](paper/whitepaper.md)
+- Bibliography: [paper/references.bib](paper/references.bib)
+- Citation metadata: [CITATION.cff](CITATION.cff)
+
+The motivation comes from recent AI-for-LCA work, including Balaji et al. (2025), Kumar et al. (2025), and Peng et al. (2024).
+
+---
+
+## 🧪 Included Task Families
+
+- literature-to-LCI extraction
+- emission-factor recommendation
+- background-dataset recommendation
+
+The current examples are intentionally small and synthetic so the framework is easy to inspect, extend, and replace with expert-curated benchmark sets later.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Extraction task schema
+- [x] Recommendation task schema
+- [x] Grounding-aware scoring
+- [x] Machine-readable benchmark reports
+- [ ] Larger expert-labeled datasets
+- [ ] Leaderboard support
+- [ ] Multi-model batch runner
+- [ ] OCR / table extraction challenge sets
+
+---
+
+## 🔗 Best With
+
+- `LCA-DataExtractor` for extraction-system evaluation
+- EF recommendation prototypes
+- future LCA knowledge-graph and retrieval pipelines
+
+---
+
+## ✅ Verification
 
 ```bash
 cd /Users/alex/Documents/Codex/LLM-LCA-Benchmark
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-## License
+---
+
+## 📄 License
 
 MIT
